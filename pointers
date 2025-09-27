@@ -1,0 +1,114 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    float espresso = 2.5, latte = 3.5, cappuccino = 4.0;
+    int qEsp, qLat, qCap;
+
+    float *pEsp = &espresso, *pLat = &latte, *pCap = &cappuccino;
+    int *pqEsp = &qEsp, *pqLat = &qLat, *pqCap = &qCap;
+
+    float subEsp, subLat, subCap, total;
+    float *psEsp = &subEsp, *psLat = &subLat, *psCap = &subCap, *pTotal = &total;
+
+    cout << "Enter Espresso quantity: ";
+    cin >> *pqEsp;
+    cout << "Enter Latte quantity: ";
+    cin >> *pqLat;
+    cout << "Enter Cappuccino quantity: ";
+    cin >> *pqCap;
+
+    *psEsp = (*pqEsp) * (*pEsp);
+    *psLat = (*pqLat) * (*pLat);
+    *psCap = (*pqCap) * (*pCap);
+    *pTotal = *psEsp + *psLat + *psCap;
+
+    cout << "\n--- Cafe Bill ---\n";
+    cout << "Espresso   (" << *pqEsp << " x " << *pEsp << ") = " << *psEsp << "\n";
+    cout << "Latte      (" << *pqLat << " x " << *pLat << ") = " << *psLat << "\n";
+    cout << "Cappuccino (" << *pqCap << " x " << *pCap << ") = " << *psCap << "\n";
+    cout << "-----------------\n";
+    cout << "Total Bill = " << *pTotal << endl;
+
+    return 0;
+}
+
+#######################################################################################################################
+#include <iostream>
+using namespace std;
+
+int generateCode(int n) {
+    if (n == 0) return 1;
+    int product = 1;
+    for (int i = n; i >= 1; i--) product *= i;
+    return product;
+}
+
+int main() {
+    int num;
+    cout << "Enter a number: ";
+    cin >> num;
+
+    int (*codePtr)(int) = generateCode;
+    int code = codePtr(num);
+
+    cout << "Your secret code is: " << code << endl;
+    return 0;
+}
+##############################################################################################################
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter number of players: ";
+    cin >> n;
+
+    int *scores = new int[n];
+
+    cout << "Enter scores:\n";
+    for (int i = 0; i < n; i++) {
+        cout << "Player " << i+1 << ": ";
+        cin >> scores[i];
+    }
+
+    cout << "\n--- Scores ---\n";
+    for (int i = 0; i < n; i++) {
+        cout << "Player " << i+1 << " score: " << scores[i] << endl;
+    }
+
+    delete[] scores;
+    return 0;
+}
+########################################################################################################
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Enter number of participants: ";
+    cin >> n;
+
+    int *attendance = new int[n];
+
+    for (int i = 0; i < n; i++) attendance[i] = 0;
+
+    int k, id;
+    cout << "How many participants to mark present? ";
+    cin >> k;
+    for (int i = 0; i < k; i++) {
+        cout << "Enter participant number to mark present (1-" << n << "): ";
+        cin >> id;
+        if (id >= 1 && id <= n) attendance[id-1] = 1;
+    }
+
+    cout << "\n--- Final Attendance ---\n";
+    for (int i = 0; i < n; i++) {
+        cout << "Participant " << i+1 << ": " 
+             << (attendance[i] == 1 ? "Present" : "Absent") << endl;
+    }
+
+    delete[] attendance;
+    return 0;
+}
+
